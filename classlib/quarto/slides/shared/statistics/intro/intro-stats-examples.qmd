@@ -40,17 +40,18 @@ $$
 $$
 
 :::: {.columns}
-::: {.column width="70%"}
+::: {.column width="60%"}
 
 If $Y_1, \ldots, Y_n \IIDsim \Bern(\mu)$, then
 \begin{align*}
-T &:= Y_1 + \cdots + Y_n \sim \Bin(n,\mu), \; \Prob(T = t) = \binom{n}{t} \mu^t (1-\mu)^{n-t}\\
-\barY &:= \frac 1n (Y_1 + \cdots + Y_n) \\
-& \appxsim  \Norm\bigl(\mu,\mu(1-\mu)/n\bigr) \quad \text{by the }\class{alert}{\text{Central Limit Theorem}}
+T &:= Y_1 + \cdots + Y_n \sim \Bin(n,\mu) \\
+\Prob(T = t) & = \binom{n}{t} \mu^t (1-\mu)^{n-t}\\
+\barY &:= \frac 1n (Y_1 + \cdots + Y_n) \appxsim  \Norm\bigl(\mu,\mu(1-\mu)/n\bigr) \\
+& \hspace{8.5em}  \text{by the }\class{alert}{\text{Central Limit Theorem}}
 \end{align*}
 :::
 
-::: {.column width="27%"}
+::: {.column width="40%"}
 
 ![]({{< meta course_website >}}classlib/classlib/quarto/assets/figures/approval_rating/ybar_histogram_approval.png){fig-align="center" width="100%"}
 :::
@@ -96,14 +97,15 @@ For $n = 1000$ we get $1/\sqrt{n} \approx 3\%$.
 
 ---
 
-- [Population]{.alert} is US adults
-- [Model]{.alert} 
-  - Bernoulli distribution
-  - Ignores demographic factors that might explain approvals
-- [Uncertainty]{.alert} of the estimate of the proportion, $\mu$
-  - Provided by a [confidence interval (CI)]{.alert}
-  - Facilitated by the [Central Limit Theorem]{.alert}
-  - This is the CI capturing $\mu$, _not_ probability of $\mu$ in the CI
+- [Population]{.alert} — US adults
+- [Model]{.alert} — independent Bernoulli responses $Y_i$ with approval probability $\mu$
+  - The model ignores demographic factors that may explain approval
+- [Estimation]{.alert} — the sample mean $\barY$ estimates the population mean $\mu$
+  - $\barY$ is the proportion of respondents who approve
+- [Uncertainty]{.alert} — an approximate 95% confidence interval from the Central Limit Theorem
+  - In repeated samples, about 95% of the intervals capture the fixed value $\mu$
+  - This is the [frequentist]{.alert} perspective
+  - [A [Bayesian]{.alert} 95% credible interval contains $\mu$ with posterior probability 0.95]{.bayesian-interval}
 
 ## Life expectancy vs gross domestic product (GDP) per capita {#life-gdp}
 
@@ -171,15 +173,16 @@ $$
 
 ---
 
-- [Population]{.alert} is all hypothetical countries
-- [Model]{.alert} 
-  - Linear regression 
-  - Incorporates transformation of the explanatory variable
-- [Uncertainty]{.alert}
-  - $R^2$ measures the proportion of variance in $Y$ captured by the model
+- [Population]{.alert} — countries with different levels of GDP per capita
+- [Model]{.alert} — mean life expectancy $\alpha + \beta\log(x)$ at GDP per capita $x$
+- [Estimation]{.alert} — fit the intercept $\alpha$ and slope $\beta$ by least squares
+  - The fitted line estimates mean life expectancy at each $x$
+- [Uncertainty]{.alert} — a confidence interval for the mean at a given $x$
+  - Account for the greater variability among countries with low GDP
 - [Interpretation]{.alert}
-  - This describes relationship, not cause and effect
-  - The variation in the residuals point to other explanatory factors that have been left out of the model
+  - $R^2$ measures the fraction of variation in life expectancy explained by the fit
+  - The association alone cannot establish a causal effect of GDP
+  - The residuals suggest other factors that may help explain life expectancy
 
 ## Numerical integration {#trapezoidal}
 
@@ -210,13 +213,11 @@ For $K(t,x) = 2 - \lvert t - x\rvert$ this is the [trapezoidal rule]{.alert}.  <
 
 ---
 
-- [Population]{.alert} all (continuous) functions
-- [Model]{.alert} 
-  - Stochastic processes
-  - Bayesian inference
-  - Often one would estimate the parameters in $K$ from data
-- [Uncertainty]{.alert}
-  - You may construct Bayesian credible intervals, but they depend on your confidence in choosing a reasonable $K$
-- [Interpretation]{.alert}
-  - Provides a statistical interpretation of computational mathematics
-
+- [Population]{.alert} — continuous functions $f$ on $[0,1]$
+- [Model]{.alert} — a Gaussian process with mean zero and covariance kernel $K$
+- [Estimation]{.alert} — use the posterior mean of the integral given the observed values $\vy$
+  - We can also estimate parameters of $K$ from the data
+- [Uncertainty]{.alert} — a Bayesian credible interval for the integral
+  - The interval depends on the choice of kernel $K$
+- [Interpretation]{.alert} — the kernel can lead to a familiar quadrature rule
+  - For $K(t,x) = 2 - |t-x|$, the posterior mean gives the trapezoidal rule
