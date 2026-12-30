@@ -1,27 +1,26 @@
 ## Types of convergence{#type-conv}
 
-[({{< meta texts.cb.initials >}} §§5.5)]{.small} &nbsp; &nbsp;  Let $X_1, X_2, \ldots$ be random variables and $X$ another random variable
+[({{< meta texts.cb.initials >}} §5.5)]{.small} &nbsp; &nbsp;  Let $X_1, X_2, \ldots$ be random variables and $X$ another random variable
 
-### Almost Sure Convergence
+### Almost sure convergence
 $$
 X_n \convas X \iff \Prob \left( \lim_{n \to \infty} X_n = X \right) = 1
 $$
-For almost every outcome the sequence $X_n$ converges to $X$
+Almost every sample path converges
 
-### Convergence in Probability
+### Convergence in probability
 $$
 X_n \convp X \iff \forall \varepsilon > 0, \; 
-\Prob\big( |X_n - X| > \varepsilon \big) \;\longrightarrow\; 0.
+\Prob\big( |X_n - X| > \varepsilon \big) \;\longrightarrow\; 0
 $$
-The probability that $X_n$ differs significantly from $X$ goes to zero
+The chance of an error larger than any fixed tolerance goes to zero
 
-### Convergence in Distribution
+### Convergence in distribution
 $$
 X_n \convd X \iff 
 \lim_{n \to \infty} F_{X_n}(x) = F_X(x)
 \quad \text{for all continuity points of } F_X
 $$
-The distributions of $X_n$ approach the distribution of $X$
 
 ---
 
@@ -39,61 +38,63 @@ and none of the reverse implications hold in general
 
 - $X=0$ and $\Prob(X_n =x ) = \begin{cases} 1/n, & x=1 \\ 1-1/n, & x=0 \end{cases} \;$  satisfies
 $$
-\Prob(\lvert X_n - X \rvert > \varepsilon ) = \Prob(X_n =1) = 1/n \to 0 \text{ as } n \to \infty \text{ so } X_n \convp X
+0<\varepsilon<1\ \implies\ \Prob(\lvert X_n-X\rvert>\varepsilon)=1/n\to 0,\qquad \text{so } X_n\convp X
 $$
-Assuming the $X_n$ are independent,
-$\Prob (X_n =1 \text{ infinitely often}) = 1$ since
+For independent $X_n$, the [second Borel–Cantelli lemma]{.alert} gives
 $$
-\sum_{n=1}^{\infty} \Prob(X_n=1) = \sum_{n=1}^{\infty} \frac 1n = \infty
+\sum_{n=1}^\infty \Prob(X_n=1)=\sum_{n=1}^\infty \frac1n=\infty
+\ \implies\ \Prob(X_n=1 \text{ infinitely often})=1
 $$
-so  $X_n \ \, \nconvas X$
+Thus $X_n \nconvas X$
 
 ---
 
 ## Central Limit Theorem{#clt data-state="goldborder"}
 
-[({{< meta texts.cb.initials >}} §5.5; {{< meta texts.wms.initials >}} §§7.3--7.5)]{.small}
+[({{< meta texts.cb.initials >}} §5.5; {{< meta texts.wms.initials >}} §§7.3–7.5)]{.small}
 
-If $X_1, X_2, \ldots \IIDsim$ some distribution with finite moment generating function, $M(t) := \Ex\bigl(\exp(tX_1)\bigr)$, that exists for $t$ near $0$, and $\mu = \Ex(X_1)$ and $\sigma^2 = \var(X_1)$, and
-$$
-\barX_n := \frac 1n \left(X_1 + \cdots + X_n \right),
-$$
-then 
+Let $X_1,X_2,\ldots$ be [independent and identically distributed (IID)]{.alert} with mean $\mu$ and variance $0<\sigma^2<\infty$
+
+For the sample mean $\barX_n:=\frac1n\sum_{i=1}^n X_i$,
 $$
 \frac{\barX_n - \mu}{\sigma /\sqrt{n}} \convd \Norm(0,1)
 $$
-[Note that IID means independent and identically distributed]{.alert}
+
+::: {.key-point}
+For the proof that follows, assume the moment generating function $M(t)=\Ex[\exp(tX_1)]$ exists in a neighborhood of zero
+:::
 
 ## Proof of the Central Limit Theorem
 
 1. Define a standardized (mean $0$, variance $1$) random variable, $Y_i := (X_i - \mu)/\sigma$ and note that $Y_1, Y_2, \dots$ are IID with  mean $0$ and variance $1$:
 
 \begin{align*}
-Z_n: &= \frac{\barX_n - \mu}{\sigma /\sqrt{n}} = \frac{Y_1 + \cdots + Y_n}{\sqrt{n}} \\
+Z_n &:= \frac{\barX_n - \mu}{\sigma /\sqrt{n}} = \frac{Y_1 + \cdots + Y_n}{\sqrt{n}} \\
 M_{Z_n}(t) &= \Ex[\exp(tZ_n)] = \Ex[\exp(tY_1/\sqrt{n} + \cdots + tY_n/\sqrt{n})]\\
 & = \Ex[\exp(tY_1/\sqrt{n}) \cdots \exp(tY_n/\sqrt{n})] \\
 & =  \{\Ex[\exp(tY_1/\sqrt{n})]\}^n \qquad \text{by independence} \\
 & = [M_Y(t/\sqrt{n})]^n \\
-\lim_{n \to \infty}M_{Z_n}(t) &= [M_Y(0)]^\infty = 1^\infty \quad \class{alert}{\text{(undetermined)}}
+M_Y(t/\sqrt n)&\to 1,\qquad \text{so the limit has indeterminate form }1^\infty
 \end{align*}
 
 ---
 
-2. Take the limit of $M_{Z_n}(t)$ as $n \to \infty$ using [L’Hôpital’s rule]{.alert}
+2. For fixed $t\ne 0$, write $u=t/\sqrt n$ and apply [L’Hôpital’s rule]{.alert} twice
+
+For the standardized variable $Y_1$, the moment generating function $M_Y$ satisfies
+$$
+M_Y(0)=1,\qquad M'_Y(0)=\Ex(Y_1)=0,\qquad M''_Y(0)=\Ex(Y_1^2)=1
+$$
 \begin{align*}
-\text{Note that } M_Y(0) & = 1 \\
-M'_Y(0) & = \Ex(Y_1) = 0 \\
-M''_Y(0) & = \Ex(Y_1^2) = 1 \\
-\text{Then }\lim_{n \to \infty} \log\bigl(M_{Z_n}(t)  \bigr) & = \lim_{n \to \infty} n  \log \bigl(M_Y(t/\sqrt{n}) \bigr) 
-=  \lim_{n \to \infty} \frac{\log \bigl(M_Y(t/\sqrt{n}) \bigr) }{n^{-1}} = \frac{0}{0} \quad \class{alert}{\text{(undetermined)}}\\
-& = \lim_{n \to \infty} 
-\frac{ \dfrac{-t}{2n^{3/2}} \dfrac{M'_Y(t/\sqrt{n})}{M_Y(t/\sqrt{n})} }
-     { -n^{-2} }
-=   \frac t2  \lim_{n \to \infty}  \frac{\dfrac{M'_Y(t/\sqrt{n})}{M_Y(t/\sqrt{n})}}{ n^{-1/2} }
-= \frac{0}{0} \quad \class{alert}{\text{(undetermined)}} \\
-& =  \frac t2  \lim_{n \to \infty} \frac{ \dfrac{-t}{2 n^{3/2}} \dfrac{M_Y(t/\sqrt{n}) M''_Y(t/\sqrt{n}) - [M'_Y(t/\sqrt{n})]^2 }{ [M_Y(t/\sqrt{n})]^2}} { -n^{-3/2}/2 } = \frac{t^2}{2} \\
-\lim_{n \to \infty} M_{Z_n}(t)  & = \exp(t^2/2)
+\lim_{n\to\infty}\log M_{Z_n}(t)
+&= t^2\lim_{u\to0}\frac{\log M_Y(u)}{u^2}\\
+&= \frac{t^2}{2}\lim_{u\to0}\frac{M'_Y(u)/M_Y(u)}{u}\\
+&= \frac{t^2}{2}\lim_{u\to0}
+\frac{M''_Y(u)M_Y(u)-[M'_Y(u)]^2}{[M_Y(u)]^2}
+= \frac{t^2}{2}
 \end{align*}
+
+Thus $M_{Z_n}(t)\to\exp(t^2/2)$, also true at $t=0$
 
 ---
 
@@ -104,13 +105,13 @@ M_Z(t) & = \Ex[\exp(tZ)] = \int_{-\infty}^{\infty} \frac 1{\sqrt{2 \pi}} \exp(tz
  &= \lim_{n \to \infty} M_{Z_n}(t) 
 \end{align*}
 
-By uniqueness of moment generating functions,
+By the continuity theorem for moment generating functions,
 $$
 Z_n \convd \Norm(0,1)
 $$
 $\square$
 
-## Chebyshev (Markov) Inequality
+## Markov’s and Chebyshev’s inequalities {#markov-chebyshev}
 
 [({{< meta texts.cb.initials >}} §3.6, §3.8)]{.small}
 $$
@@ -118,22 +119,20 @@ $$
 $$
 
 
-### Proof
-\begin{align*}
-\Prob(f(X)\ge r)
-&= \Ex\bigl[\indic\bigl(f(X)\ge r\bigr)\bigr] \\
-&= \Ex\Bigl[\Ex\bigl[\indic\bigl(f(X)\ge r\bigr)\mid X\bigr]\Bigr]
-\qquad \text{(total expectation)} \\
-&\le \Ex\Bigl[\Ex\bigl[f(X)/r \mid X\bigr]\Bigr]
-\qquad \text{since } \indic\bigl(f(X)\ge r\bigr)\le f(X)/r \text{ a.s.} \\
-&= \Ex\bigl[f(X)/r\bigr] = \Ex[f(X)]/r
-\end{align*}
+### Proof of Markov’s inequality
 
-### Important special cases
-\begin{gather*}
-\Prob\bigl( \lvert X - \mu \rvert^2 \ge r^2 \bigr) \le \frac{\sigma^2}{r^2} \quad \text{where } \mu = \Ex(X), \ \sigma^2 = \var(X) \\
-\Prob\bigl( \lvert X - \med(X) \rvert \ge r \bigr) \le \frac{\Ex (\lvert X - \med(X)\rvert)}{r}
-\end{gather*}
+Since $f(X)\ge 0$, the indicator of the event satisfies $\indic(f(X)\ge r)\le f(X)/r$
+
+Taking expectations gives the bound
+
+### Chebyshev’s inequality
+
+Take $f(X)=(X-\mu)^2$ and threshold $r^2$, where $\mu=\Ex(X)$ and $\sigma^2=\var(X)$
+$$
+\Prob(\lvert X-\mu\rvert\ge r)\le\frac{\sigma^2}{r^2}
+$$
+
+$\exstar$ What bound do we get by taking $f(X)=\lvert X-\med(X)\rvert$?
 
 ## Normal tails vs Chebyshev bounds
 
@@ -143,55 +142,30 @@ Here $\Ex\lvert X \rvert \exeq \sqrt{2/\pi} \approx 0.798$ and $\Ex(X^2)=1$
 
 ```{python}
 #| output: asis
-import math
+import mpmath as mp
 
 rs = [1, 2, 6, 10, 100]
-E_absX = math.sqrt(2 / math.pi)
-
-def tail_abs_normal(r):
-    return math.erfc(r / math.sqrt(2))
-
-def fmt_prob(x):
-    return f"{x:.6g}"
-
-def fmt_over(x):
-    if x == math.inf:
-        return "(∞)"
-    return f"({x:.2g}×)"
+E_absX = mp.sqrt(2 / mp.pi)
 
 print(
-    "| $r$ | $\\Prob(|X|>r)$ (exact) | "
-    "$\\le \sqrt{2/\pi}\,/r$ (Markov) | "
-    "$\\le 1/r^2$ (Chebyshev) |"
+    r"| $r$ | $\Prob(|X|>r)$ (exact) | "
+    r"$\sqrt{2/\pi}/r$ (Markov) | $1/r^2$ (Chebyshev) |"
 )
-print("|-:|---:|-----:|-----:|")
+print("|-:|---:|---:|---:|")
 
 for r in rs:
-    exact = tail_abs_normal(r)
+    exact = mp.erfc(r / mp.sqrt(2))
     markov = E_absX / r
-    cheb = 1.0 / (r*r)
-
-    if exact == 0.0:
-        m_over = math.inf
-        c_over = math.inf
-    else:
-        m_over = markov / exact
-        c_over = cheb / exact
-
-    print(
-        f"| {r} | {fmt_prob(exact)} | "
-        f"{fmt_prob(markov)} {fmt_over(m_over)} | "
-        f"{fmt_prob(cheb)} {fmt_over(c_over)} |"
-    )
+    cheb = 1 / r**2
+    print(f"| {r} | {mp.nstr(exact, 5)} | {mp.nstr(markov, 5)} | {cheb:.5g} |")
 ```
 
-- The Markov and Chebyshev bounds are much looser, but more general
-- CLT bounds for means will resemble the exact; we are willing to live with approximate bounds that are tighter than absolute bounds
-- These guaranteed Markov and Chebyshev bounds still depend on knowing or approximating $\sigma^2$ or $\Ex \lvert X - \med(X)\rvert$
+- The bounds apply beyond the normal model when the corresponding moments exist
+- The CLT approximates probabilities for sample means. Markov and Chebyshev give upper bounds
 
 ## Student $t$ tails vs Markov/Chebyshev bounds
 
-Let $T_\nu \sim t_\nu$ and compare $\Prob(|T_\nu|>r)$ with two bounds
+For $T_\nu\sim t_\nu$, compare the exact tail probability with two bounds. At $\nu=2$ the variance is infinite
 
 ```{python}
 #| output: asis
@@ -223,12 +197,12 @@ def E_t2(nu):
 
 def fmt_prob(x):
     if x == mp.inf:
-        return "inf"
+        return "—"
     return f"{float(x):.3g}"
 
 def fmt_over(x):
     if x == mp.inf:
-        return "(∞)"
+        return ""
     return f"({float(x):.0f}×)"
 
 print("| $\\nu$ | $r$ | $\\Prob(|T_\\nu|>r)$ (exact) | $\\le \\Ex(|T_\\nu|)/r$ (Markov) | $\\le \\Ex(T_\\nu^2)/r^2$ (Chebyshev) |")
@@ -254,18 +228,13 @@ for nu in dfs:
 ```
 
 
-## Weak Law of Large Numbers (via Chebyshev)
+## Weak Law of Large Numbers (via Chebyshev) {#wlln}
 
 ### Theorem (WLLN)
-Let $X_1,X_2,\dots$ be IID with $\Ex[X_1]=\mu$ and $\var(X_1)=\sigma^2<\infty$.
-Define the sample mean as $\displaystyle\barX_n := \frac1n\sum_{i=1}^n X_i$.  Then $\barX_n \convp \mu$.
+For IID observations with mean $\mu$ and finite variance $\sigma^2$, the sample mean satisfies $\barX_n\convp\mu$
 
 ### Proof
-By Chebyshev's inequality,
-$\displaystyle \Prob\bigl(|\barX_n-\mu|\ge \varepsilon\bigr)
-\le \frac{\var(\barX_n)}{\varepsilon^2}$
-
-Using independence,
+By independence,
 $$
 \var(\barX_n)
 =
@@ -277,15 +246,15 @@ $$
 =
 \frac{\sigma^2}{n}
 $$
-Therefore,
+By Chebyshev’s inequality, for every $\varepsilon>0$,
 $$
 \Prob\bigl(|\barX_n-\mu|\ge \varepsilon\bigr)
 \le
-\frac{\sigma^2}{n\varepsilon^2}
+\frac{\var(\barX_n)}{\varepsilon^2}=\frac{\sigma^2}{n\varepsilon^2}
 \to 0 \quad \text{as } n \to \infty \qquad \square
 $$
 
-## Slutsky's Theorem
+## Slutsky’s theorem {#slutsky}
 If
 \begin{align*}
 X_n &\convd X  \quad \text{and} \\
@@ -298,4 +267,6 @@ X_n Y_n &\convd cX \\
 \frac{X_n}{Y_n} &\convd \frac{X}{c} \quad \text{if } c \neq 0
 \end{align*}
 
-> Random quantities converging to constants behave like constants asymptotically
+::: {.key-point}
+Random quantities converging in probability to constants behave like constants asymptotically
+:::

@@ -1,7 +1,7 @@
 <script id="course-website-meta" type="application/json">
 {
-  "course_website": "{{< meta course_website >}}",
-  "deck_title": "{{< meta title >}}"
+  "course_homepage": "{{< meta course_homepage >}}",
+  "course_website": "{{< meta course_website >}}"
 }
 </script>
 
@@ -25,27 +25,7 @@
     return v.trim();
   }
 
-  function setFooterCourseWebsite() {
-    const meta = readMeta();
-
-    const url = clean(meta.course_website);
-    const deckTitle = clean(meta.deck_title);
-
-    const a = document.getElementById("fh-course-website");
-    if (!a) return;
-
-    if (url) a.setAttribute("href", url);
-
-    if (deckTitle) {
-      a.textContent = deckTitle + " · Course Website";
-    }
-  }
-
-  function insertCourseWebsiteOnTitleSlide() {
-    const meta = readMeta();
-    const url = clean(meta.course_website);
-    if (!url) return;
-
+  function insertCourseWebsiteOnTitleSlide(url) {
     const titleSlide = document.querySelector(".reveal #title-slide");
     if (!titleSlide) return;
 
@@ -72,8 +52,13 @@
   }
 
   function applyAll() {
-    setFooterCourseWebsite();
-    insertCourseWebsiteOnTitleSlide();
+    const meta = readMeta();
+    const url = clean(meta.course_homepage) || clean(meta.course_website);
+    if (!url) return;
+
+    const footerLink = document.getElementById("fh-course-website");
+    if (footerLink && !footerLink.getAttribute("href")) footerLink.setAttribute("href", url);
+    insertCourseWebsiteOnTitleSlide(url);
   }
 
   function hookReveal() {

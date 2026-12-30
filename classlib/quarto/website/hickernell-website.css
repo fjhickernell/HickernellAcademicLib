@@ -50,6 +50,13 @@ a {
   padding-bottom: 0.45rem;
 }
 
+/* Keep course names and semesters visible in the collapsed navbar. */
+@media (max-width: 991.98px) {
+  .navbar .dropdown-menu .dropdown-item {
+    white-space: normal;
+  }
+}
+
 /* --------------------------------------------------
    Horizontal rules
 -------------------------------------------------- */

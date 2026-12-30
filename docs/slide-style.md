@@ -143,6 +143,12 @@ The shared footer scales its text with the browser width to keep its single
 line clear of the slide counter. After changing deck or course labels, inspect
 the complete footer at the standard slide size and an ordinary browser width.
 
+Load course metadata after the shared slide template. Set `copyright_year`
+to the course year and `course_homepage` to the public homepage URL. The
+footer and title slide use this URL, falling back to `course_website` for
+older decks. Keep `course_website` as the base path for figures and other
+course assets, which can be relative in local previews.
+
 ## Columns and layout
 
 - Prefer shared semantic components to inline or consumer-local styling.

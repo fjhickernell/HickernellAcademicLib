@@ -1,16 +1,11 @@
 ## Conditional probability{#conditional-prob}
 
-[({{< meta texts.cb.initials >}} §1.3, §4.2; {{< meta texts.wms.initials >}} 2.7)]{.small}
+[({{< meta texts.cb.initials >}} §1.3, §4.2; {{< meta texts.wms.initials >}} §2.7)]{.small}
 
-The [conditional probability]{.alert} means restricting attention to outcomes where $B$ occurs, then
-measure how often $A$ occurs within that restricted universe of $A$ given $B$ (with $\Prob(B)>0$):
+Given that $B$ occurs, what is the probability of $A$? For $\Prob(B)>0$, the [conditional probability]{.alert} is
 $$
-\Prob(A \mid B)
-=
-\frac{\Prob(A \cap B)}{\Prob(B)},
+\Prob(A \mid B) = \frac{\Prob(A \cap B)}{\Prob(B)}
 $$
-which means restricting attention to outcomes where $B$ occurs, then
-measuring how often $A$ occurs within that restricted universe.
 
 - [Multiplication rule]{.alert}:
 $\Prob(A \cap B)
@@ -21,26 +16,24 @@ $\Prob(A \cap B)
 $\Prob(A \mid B) = \Prob(A)$ or equivalently 
 $\Prob(A \cap B)=\Prob(A)\Prob(B)$
 
-### Bayes' Rule
+### Bayes’ rule
 $$
 \Prob(A \mid B)
 =
 \frac{\Prob(B \mid A) \, \Prob(A)}{\Prob(B)},
-\qquad \Prob(B)>0
+\qquad \Prob(A)>0,\ \Prob(B)>0
 $$
 
 ---
 
-Let $X$ and $Y$ have [joint density]{.alert}
-$\varrho_{X,Y}(x,y)$.  The [conditional density]{.alert} of $X$ given $Y=y$ is
+For a [joint density]{.alert} $\varrho_{X,Y}$, the marginal density of $Y$ is
+$\varrho_Y(y)=\int \varrho_{X,Y}(x,y)\,\dif x$
+
+For $\varrho_Y(y)>0$, the [conditional density]{.alert} of $X$ given $Y=y$ is
 $$
-\varrho_{X\mid Y}(x \mid y)
-=
-\frac{\varrho_{X,Y}(x,y)}{\varrho_Y(y)},
-\qquad
-\varrho_Y(y)=\int \varrho_{X,Y}(x,y) \, \dif x \text{ is the }\class{alert}{\text{marginal density}} \text{ of } Y
+\varrho_{X\mid Y}(x \mid y) = \frac{\varrho_{X,Y}(x,y)}{\varrho_Y(y)}
 $$
-	
+
 ### Bayes’ rule for densities
 $$
 \varrho_{X\mid Y}(x\mid y)
@@ -48,72 +41,59 @@ $$
 \frac{\varrho_{Y\mid X}(y\mid x)\,\varrho_X(x)}{\varrho_Y(y)}
 $$
 
-$\exstar$ If you meet an introvert, is she more likely to be a librarian or a salesman?
+$\exstar$ A survey reaches ten times as many people by phone as online. Online respondents are twice as likely to approve as phone respondents. Given approval, which method is more likely?
 
-
-$\exstar$ What probability distributions defined on $[0,\infty)$ satisfy the [memoryless]{.alert} property, i.e. $\Prob[X > t + x | X > t] = \Prob[X > x]$?
+$\exstar$ Show that an exponential waiting time $X$ has the [memoryless]{.alert} property
+$\Prob(X > t+x \mid X > t) = \Prob(X > x)$ for $t,x \ge 0$
 
 ## Bayesian statistics to approximate and integrate functions
 
-We assume that $f$, the function to approximate or integrate, is an instance of a Gaussian process, $\GP(0,K)$.  This means that
+Recall the [Gaussian process]{.alert} model $f\sim\GP(0,K)$ with observed values $\vf=\vy$ at $x_1,\ldots,x_n$
 
-\begin{gather*}
-\vf := \bigl(f(x_1), \ldots, f(x_n) \bigr)^\top \sim \Norm(\vzero, \mK), \quad \text{where }\mK : = \bigl(K(x_i,x_j)\bigr)_{i,j=1}^n \\
-\tvf := \bigl(f(x_1), \ldots, f(x_n), f(x) \bigr)^\top \sim \Norm(\vzero, \tmK) \\
-\text{where }
-\tmK : = \left(\begin{array}{c|c} 
+At a new point $x$, the joint covariance matrix $\tmK$ of $\vf$ and $f(x)$ is
+$$
+\tmK = \begin{pmatrix}
 \mK & \vk(x) \\
-\hline
 \vk^\top(x) & K(x,x)
-\end{array}
-\right)
-, \quad \vk(x) = \bigl( K(x,x_i) \bigr)_{i=1}^n
-\end{gather*}
-and so the conditional density of $f(x)$ given $\vf = \vy$, where $\vy$ is the observed data, is  
-\begin{align*}
-\varrho_{f(x) | \vf}(z | \vy) = \frac{\varrho_{\tvf}(\tvy)}{\varrho_{\vf}(\vy)} = \frac{\frac{\exp(-\tvy^\top \tmK^{-1} \tvy/2)}{\sqrt{(2 \pi)^{n+1} \det(\tmK)}}}{\frac{\exp(-\vy^\top \mK^{-1} \vy/2)}{\sqrt{(2 \pi)^{n} \det(\mK)}}}
-= \frac{\exp([-\tvy^\top \tmK^{-1} \tvy + \vy^\top \mK^{-1} \vy]/2)}{\sqrt{(2 \pi) \det(\tmK)/\det(\mK)}}
-\end{align*}
-where $\tvy = (\vy^\top, z)^\top$
+\end{pmatrix},
+\qquad \mK = \bigl(K(x_i,x_j)\bigr)_{i,j=1}^n,\qquad
+\vk(x) = \bigl(K(x,x_i)\bigr)_{i=1}^n
+$$
+
+Assume $\tmK$ is positive definite. With $\tvy=(\vy^\top,z)^\top$, the [conditional density]{.alert} is
+$$
+\varrho_{f(x)\mid\vf}(z\mid\vy)
+= \frac{\varrho_{\tvf}(\tvy)}{\varrho_{\vf}(\vy)}
+= \frac{\exp\bigl[(-\tvy^\top\tmK^{-1}\tvy+\vy^\top\mK^{-1}\vy)/2\bigr]}
+{\sqrt{2\pi\det(\tmK)/\det(\mK)}}
+$$
+where $\tvf=(\vf^\top,f(x))^\top$
 
 ---
 
-One can show that the inverse of the covariance matrix is 
+### Completing the square
 
-\begin{gather*}
-\tmK^{-1}
-=
-\left(\begin{array}{c|c}
-\mK^{-1}+\mK^{-1}\vk(x)\sigma^{-2}(x)\vk^\top(x)\mK^{-1}
-&
--\mK^{-1}\vk(x)\sigma^{-2}(x)
-\\
-\hline
-- \sigma^{-2}(x)\vk^\top(x)\mK^{-1}
-&
-\sigma^{-2}(x)
-\end{array}
-\right)\\
-\text{where }
-\sigma^2(x)=K(x,x)-\vk^\top(x)\mK^{-1}\vk(x), \qquad
-\sigma^{-2}(x) := \big(\sigma^2(x)\big)^{-1}
-\end{gather*}
+Define the posterior mean $m(x)$ and variance $\sigma^2(x)$
+$$
+m(x)=\vy^\top\mK^{-1}\vk(x),\qquad
+\sigma^2(x)=K(x,x)-\vk^\top(x)\mK^{-1}\vk(x)
+$$
 
-So 
+Block elimination gives
+$$
+\frac{\det(\tmK)}{\det(\mK)}=\sigma^2(x),\qquad
+-\tvy^\top\tmK^{-1}\tvy+\vy^\top\mK^{-1}\vy
+=-\frac{[z-m(x)]^2}{\sigma^2(x)}
+$$
+Hence $f(x)\mid\vf=\vy\sim\Norm(m(x),\sigma^2(x))$
 
-\begin{align*}
-\MoveEqLeft{-\tvy^\top \tmK^{-1} \tvy + \vy^\top \mK^{-1} \vy}\\
-& = -\vy^\top[\mK^{-1}+\mK^{-1}\vk(x)\sigma^{-2}(x)\vk^\top(x)\mK^{-1}]\vy + 2 \vy^\top\mK^{-1}\vk(x)\sigma^{-2}(x) z - z^2 \sigma^{-2}(x) \\
-& \qquad \qquad + \vy^\top \mK^{-1} \vy \\
-& = \sigma^{-2}(x) [ z - \vy^\top \mK^{-1} \vk(x)]^2
-\end{align*}
+### Posterior distribution of the integral
 
-and $f(x) \mid \vf = \vy \sim \Norm\bigl(\vy^\top \mK^{-1} \vk(x), \sigma^2(x) \bigr)$
-
-::: {.vspace}
-
-By a similar argument  $\int_0 ^1 f(x)\, \dif x \mid \vf = \vy \sim \Norm\Bigl(\vy^\top \mK^{-1} \int_0^1 \vk(x) \, \dif x, \int_0^1 \int_0^1 K(t,x) \, \dif t \dif x - \int_0^1 \vk^\top(x) \, \dif x \, \mK^{-1} \, \int_0^1 \vk(x) \, \dif x  \Bigr)$
-:::
+With $I=\int_0^1 f(x)\,\dif x$ and $\vb=\int_0^1\vk(x)\,\dif x$,
+$$
+I\mid\vf=\vy \sim \Norm\biggl(\vy^\top\mK^{-1}\vb,\;
+\int_0^1\int_0^1 K(t,x)\,\dif t\,\dif x-\vb^\top\mK^{-1}\vb\biggr)
+$$
 
 ## Bayesian inference
 	
@@ -125,8 +105,8 @@ By a similar argument  $\int_0 ^1 f(x)\, \dif x \mid \vf = \vy \sim \Norm\Bigl(\
 &=
 \frac{\varrho_{Y\mid X}(y\mid x)\,\varrho_X(x)}{\varrho_Y(y)} \\
 \text{Let} && X & = \text{random unknown parameter} \\
-&& Y & = \text{random observed data} \\
-&& \varrho_X & = \text{prior density or belief about the parameter} \\
+&& Y & = \text{observed data} \\
+&& \varrho_X & = \text{prior density of the parameter} \\
 &&\varrho_{Y\mid X} & = \text{likelihood} \\
 && \varrho_{X\mid Y} & = \text{posterior density} \\
 \text{Then} && \varrho_{X\mid Y}( \text{parameter} \mid \text{data})
@@ -146,16 +126,15 @@ Conditional expectation of [$X$ given event $A$]{.alert}
 $$
 \Ex[X \mid A]
 =
-\frac{\Ex[X \, \indic(X \in A)]}{\Prob(A)} \qquad \text{and so} \qquad \Ex[X \, \indic(X \in A)] 
+\frac{\Ex[X \, \indic(A)]}{\Prob(A)} \qquad \text{and so} \qquad \Ex[X \, \indic(A)]
 =
 \Prob(A)\,\Ex[X \mid A]
 $$
-The [indicator function]{.alert}, $\indic(\cdot)$, equals $1$ if the statement inside the parentheses is true, and $0$ otherwise.
+The [indicator function]{.alert}, $\indic(\cdot)$, equals $1$ if the statement inside the parentheses is true, and $0$ otherwise
 
 :::{.vspace-lg}
 
-Conditional expectation of [$X$ given $Y=y$]{.alert}
-is
+For a joint density and $\varrho_Y(y)>0$, the conditional expectation of [$X$ given $Y=y$]{.alert} is
 $$
 \Ex[X \mid Y=y]
 =
@@ -191,7 +170,7 @@ $$
 \Ex[X]
 =
 \sum_{i=1}^n
-\Prob(A_i)\,\Ex[X \mid A_i].
+\Prob(A_i)\,\Ex[X \mid A_i]
 $$
 
 ### Law of total expectation 

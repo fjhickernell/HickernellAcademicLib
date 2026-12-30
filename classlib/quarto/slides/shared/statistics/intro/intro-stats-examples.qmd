@@ -19,52 +19,49 @@ See [Big Statistics Questions]({{< meta course_website >}}classlib/classlib/quar
 
 # Examples
 
-Let's look at 
-
 - [Approval ratings](#approval-ratings)
-- [Life expectancy explained by gross domestic (GDP) product per capita](#life-gdp)
+- [Life expectancy and gross domestic product (GDP) per capita](#life-gdp)
 - [Numerical integration (quadrature)](#trapezoidal)
 
 ## Approval ratings {#approval-ratings}
 
-The Gallup Poll tracks the [approval ratings of US presidents](https://news.gallup.com/poll/203198/presidential-approval-ratings-donald-trump.aspx) according to a [careful polling methodology](https://www.gallup.com/224855/gallup-poll-work.aspx)
+In 2017, [Gallup](https://www.gallup.com/224855/gallup-poll-work.aspx) interviewed about 1,500 US adults per week to track [presidential approval](https://news.gallup.com/poll/203198/presidential-approval-ratings-donald-trump.aspx)
 
-- Each week they telephone $n=1500$ adults 
-- Their sampling error for the approval ratings is about $4\%$
-
-Let $Y \sim \Bern(\mu)$, a [Bernoulli]{.alert} (free throw shooting) distribution with probability of success $\mu$, 
+Model one adult’s response $Y$ as [Bernoulli]{.alert} with approval probability $\mu$
 $$
-\Prob(Y =y) = \begin{cases} \mu, & y=1, \text{ (yes, approve)}\\
-1-\mu, & y = 0, \text{ (no, do not approve)}
+Y \sim \Bern(\mu),\qquad \Prob(Y =y) = \begin{cases} \mu, & y=1 \text{ (approve)}\\
+1-\mu, & y = 0 \text{ (do not approve)}
 \end{cases}
 $$
 
 :::: {.columns}
 ::: {.column width="60%"}
 
-If $Y_1, \ldots, Y_n \IIDsim \Bern(\mu)$, then
+For $n=1500$ [independent]{.alert} responses $Y_i$, the histogram shows 5,000 simulated sample proportions
+
 \begin{align*}
 T &:= Y_1 + \cdots + Y_n \sim \Bin(n,\mu) \\
 \Prob(T = t) & = \binom{n}{t} \mu^t (1-\mu)^{n-t}\\
-\barY &:= \frac 1n (Y_1 + \cdots + Y_n) \appxsim  \Norm\bigl(\mu,\mu(1-\mu)/n\bigr) \\
-& \hspace{8.5em}  \text{by the }\class{alert}{\text{Central Limit Theorem}}
+\barY &:= T/n \appxsim \Norm\bigl(\mu,\mu(1-\mu)/n\bigr) \\
+& \text{by the }\class{alert}{\text{Central Limit Theorem}}
 \end{align*}
 :::
 
 ::: {.column width="40%"}
 
-![]({{< meta course_website >}}classlib/classlib/quarto/assets/figures/approval_rating/ybar_histogram_approval.png){fig-align="center" width="100%"}
+![]({{< meta course_website >}}classlib/classlib/quarto/assets/figures/approval_rating/ybar_histogram_approval.png){fig-alt="Histogram of 5,000 simulated sample proportions with true approval probability 0.36" fig-align="center" width="100%"}
 :::
 
 ::::
 
 ---
 
-If $Y_1, \ldots, Y_n \IIDsim \Bern(\mu)$, then we can construct a [confidence interval]{.alert} that [captures]{.alert} the true approval rating with high probability:
-\begin{align*}
-T &:= Y_1 + \cdots + Y_n \sim \Bin(n,\mu), \quad \Prob(T = t) = \binom{n}{t} \mu^t (1-\mu)^{n-t}\\
-\barY &:= \frac 1n (Y_1 + \cdots + Y_n) \appxsim  \Norm\bigl(\mu,\mu(1-\mu)/n\bigr) \quad \text{by the }\class{alert}{\text{Central Limit Theorem}}
-\end{align*}
+How precisely does the sample proportion $\barY$ estimate the approval probability $\mu$?
+
+By the [Central Limit Theorem]{.alert}, for large $n$ and $0<\mu<1$
+$$
+\frac{\barY-\mu}{\sqrt{\mu(1-\mu)/n}} \appxsim \Norm(0,1)
+$$
 
 :::: {.columns}
 
@@ -72,14 +69,20 @@ T &:= Y_1 + \cdots + Y_n \sim \Bin(n,\mu), \quad \Prob(T = t) = \binom{n}{t} \mu
 
 <div class="fragment" data-fragment-index="1" style="width:100%; margin:0;" markdown="1">
 \begin{align*}
-95\% & \approx \Prob\Bigl[\mu - 1.96\sqrt{\mu(1-\mu)/n} \le \class{alert}{\barY} \le \mu + 1.96\sqrt{\mu(1-\mu)/n}\Bigr] \\
-& = \Prob\Bigl[\barY - 1.96\sqrt{\mu(1-\mu)/n} \le \class{alert}{\mu} \le \barY + 1.96\sqrt{\mu(1-\mu)/n}\Bigr] \\
-& \approx \Prob\Bigl[\barY - 1.96\sqrt{\barY(1-\barY)/n} \le \class{alert}{\mu} \le \barY + 1.96\sqrt{\barY(1-\barY)/n}\Bigr] \\
-& \le \Prob\Bigl[\barY - 1/\sqrt{n} \le \class{alert}{\mu} \le \barY + 1/\sqrt{n} \Bigr] \quad \text{since } \sqrt{\barY(1-\barY)} \le 1/2
+0.95 & \approx \Prob\Bigl[\lvert\barY-\mu\rvert \le 1.96\sqrt{\mu(1-\mu)/n}\Bigr] \\
+& \approx \Prob\Bigl[\lvert\barY-\mu\rvert \le 1.96\sqrt{\barY(1-\barY)/n}\Bigr]
 \end{align*}
-For $n = 1000$ we get $1/\sqrt{n} \approx 3\%$.
+
+The [approximate 95% confidence interval]{.alert} is
+$$
+\barY \pm 1.96\sqrt{\barY(1-\barY)/n}
+$$
+
+Since $\barY(1-\barY)\le 1/4$, the margin of error is at most
+$0.98/\sqrt{1500}$, about [2.5 percentage points]{.alert}
+
 <a class="button" style="margin-left:2em;" href="../classlib/classlib/notebooks/approval_rating_bernoulli_binomial_clt_ci.ipynb" download>
-⬇ Approval Rating Jupyter 📓
+⬇ Approval ratings notebook
 </a>
 </div>
 
@@ -88,7 +91,7 @@ For $n = 1000$ we get $1/\sqrt{n} \approx 3\%$.
 ::: {.column width="23%"}
 
 ::: {.fragment data-fragment-index="1"}
-![]({{< meta course_website >}}classlib/classlib/quarto/assets/figures/approval_rating/ci_failure_approval.png){fig-align="center" width="100%"}
+![]({{< meta course_website >}}classlib/classlib/quarto/assets/figures/approval_rating/ci_failure_approval.png){fig-alt="Dashed intervals miss the true approval probability in a simulation of 250 confidence intervals" fig-align="center" width="100%"}
 :::
 
 :::
@@ -99,7 +102,7 @@ For $n = 1000$ we get $1/\sqrt{n} \approx 3\%$.
 
 - [Population]{.alert} — US adults
 - [Model]{.alert} — independent Bernoulli responses $Y_i$ with approval probability $\mu$
-  - The model ignores demographic factors that may explain approval
+  - This model gives each response equal weight. Gallup weights its survey data
 - [Estimation]{.alert} — the sample mean $\barY$ estimates the population mean $\mu$
   - $\barY$ is the proportion of respondents who approve
 - [Uncertainty]{.alert} — an approximate 95% confidence interval from the Central Limit Theorem
@@ -109,25 +112,23 @@ For $n = 1000$ we get $1/\sqrt{n} \approx 3\%$.
 
 ## Life expectancy vs gross domestic product (GDP) per capita {#life-gdp}
 
-Countries differ dramatically in both [life expectancy]{.alert} and
-[economic output]{.alert}. A classic dataset (World Bank / Gapminder) records, for each country,
-
-- Life $=$ Life expectancy at birth (years)
-- GDP $=$ Gross domestic product per capita (USD, purchasing-power adjusted)
-
-Each point represents **one country**, not one individual.  We are interested in the conditional behavior of life expectancy with given national income:
-
 :::: {.columns}
 ::: {.column width="50%"}
 
+Each point represents one of 142 countries in the 2007 [Gapminder]{.alert} data
+
+- Life expectancy at birth in years
+- GDP per capita in purchasing-power-adjusted US dollars
+
+At GDP per capita $x$, what is the [mean life expectancy]{.alert} across countries?
 $$
-\Ex(\text{Life} | \text{GDP} = x)
+\Ex(\text{Life} \mid \text{GDP} = x)
 $$
 :::
 
 ::: {.column width="47%"}
 
-![]({{< meta course_website >}}classlib/classlib/quarto/assets/figures/health_wealth_gapminder/health_wealth_linear_scale.png){fig-align="center" width="100%"}
+![]({{< meta course_website >}}classlib/classlib/quarto/assets/figures/health_wealth_gapminder/health_wealth_linear_scale.png){fig-alt="Life expectancy rises steeply at low GDP per capita and levels off at high GDP per capita" fig-align="center" width="100%"}
 :::
 
 ::::
@@ -135,11 +136,8 @@ $$
 
 ---
 
-The scatterplot of life expectancy versus GDP per capita reveals two important statistical features.
-
 ### Nonlinearity
-Increases in GDP have a [much larger effect]{.alert} on life expectancy at low
-income levels than at high income levels
+The association between GDP per capita and life expectancy is [steeper]{.alert} at low income levels
 
 ### Heteroscedasticity
 Countries with low GDP exhibit [much greater variability]{.alert} in life
@@ -148,22 +146,22 @@ expectancy
 :::: {.columns}
 ::: {.column width="65%"}
 
-Take logarithm to treat this
+Use log GDP per capita to model the nonlinear relationship
 $$
 \Ex(\text{Life}  \mid \text{GDP} = x) \approx \alpha + \beta \log(x)
 $$
 
-- $\beta$ measures years of life gained per [multiplicative]{.alert} increase in GDP
+- Doubling GDP per capita corresponds to a change of $\beta\log(2)$ years in mean life expectancy
 - The log scale naturally reflects [diminishing returns]{.alert}
 
 <a class="button" style="margin-left:2em;" href="../classlib/classlib/notebooks/health_wealth_gapminder_regression.ipynb" download>
-⬇ Health vs. Wealth 📓
+⬇ Life expectancy and GDP notebook
 </a>
 :::
 
 ::: {.column width="35%"}
 
-![]({{< meta course_website >}}classlib/classlib/quarto/assets/figures/health_wealth_gapminder/health_wealth_semilogx_scale.png){fig-align="center" width="100%"}
+![]({{< meta course_website >}}classlib/classlib/quarto/assets/figures/health_wealth_gapminder/health_wealth_semilogx_scale.png){fig-alt="Life expectancy versus GDP per capita on a logarithmic scale" fig-align="center" width="100%"}
 
 
 :::
@@ -173,12 +171,35 @@ $$
 
 ---
 
+## Life expectancy at a given GDP per capita in 2007 {#life-gdp-intervals}
+
+:::: {.columns}
+::: {.column width="67%"}
+![]({{< meta course_website >}}classlib/classlib/quarto/assets/figures/health_wealth_gapminder/health_wealth_intervals.png){fig-alt="Fitted line for 142 countries, with a narrow orange confidence band inside a wider blue prediction band" fig-align="center" width="100%"}
+:::
+
+::: {.column width="31%"}
+<h3>Pointwise 95% intervals</h3>
+
+- [Confidence interval]{.alert} for mean life expectancy across countries
+- [Prediction interval]{.alert} for life expectancy in one more country
+
+The prediction interval is wider because countries at the same GDP per capita can differ in life expectancy
+:::
+::::
+
+::: {.key-point}
+The model assumes constant error variance, yet the data show more scatter at low GDP
+:::
+
+---
+
 - [Population]{.alert} — countries with different levels of GDP per capita
 - [Model]{.alert} — mean life expectancy $\alpha + \beta\log(x)$ at GDP per capita $x$
 - [Estimation]{.alert} — fit the intercept $\alpha$ and slope $\beta$ by least squares
   - The fitted line estimates mean life expectancy at each $x$
 - [Uncertainty]{.alert} — a confidence interval for the mean at a given $x$
-  - Account for the greater variability among countries with low GDP
+  - The constant-variance model may understate uncertainty at low GDP
 - [Interpretation]{.alert}
   - $R^2$ measures the fraction of variation in life expectancy explained by the fit
   - The association alone cannot establish a causal effect of GDP
@@ -186,30 +207,31 @@ $$
 
 ## Numerical integration {#trapezoidal}
 
-Computational mathematics seems distinct from statistics, but there is an overlap.
+We observe a function $f$ at distinct nodes $x_1,\ldots,x_n$ in $[0,1]$ and want to estimate its integral
 
-Suppose that $f$ is a random function defined in $[0,1]$, in particular, a [Gaussian process]{.alert}, i.e., $f \sim \GP(0,K)$.  This means that for any distinct $x_1, \ldots, x_n \in [0,1]$, the random vector of function values, $\vf := \bigl(f(x_1), \ldots, f(x_n) \bigr)^\top$, has a [multivariate Gaussian distribution]{.alert} with 
-
-- [Mean]{.alert} $\vmu = \Ex(\vf) = \vzero$
-- [Covariance matrix]{.alert} $\mSigma := \Ex(\vf \vf^\top) = \bigl(\Ex[f(x_i)f(x_j)]\bigr)_{i,j=1}^n  = \bigl(K(x_i,x_j)\bigr)_{i,j=1}^n =: \mK$
-
-<div class="fragment" data-fragment-index="1" style="width:100%; margin:0;" markdown="1">
-If this is the Bayesian prior belief about $f$, then the [Bayesian posterior]{.alert} mean of the function conditioned on the data $\vf = \vy$ is
+Model $f$ as a [Gaussian process]{.alert} with mean zero and covariance kernel $K$
 $$
-\Ex\bigl[f(x) \mid \vf  = \vy\bigr] = \vy^\top \mK^{-1} \vk(x) , \quad 
-\text{where } \vk(x) = \bigl( K(x,x_i) \bigr)_{i=1}^n
+\vf := (f(x_1),\ldots,f(x_n))^\top \sim \Norm(\vzero,\mK),
+\qquad \mK := \bigl(K(x_i,x_j)\bigr)_{i,j=1}^n
 $$
 
-The Bayesian posterior mean integral of $f$ conditioned on the data is
-
+::: {.fragment}
+For invertible $\mK$ and observations $\vf = \vy$, the [posterior mean]{.alert} at $x$ is
 $$
-\Ex\biggl[\int_0^1 f(x) \, \dif x \mid \vf  = \vy\biggr] = \vy^\top \mK^{-1} \int_0^1 \vk(x) \, \dif x
+\Ex[f(x) \mid \vf = \vy] = \vy^\top\mK^{-1}\vk(x),
+\qquad \vk(x) := \bigl(K(x,x_i)\bigr)_{i=1}^n
 $$
 
-For $K(t,x) = 2 - \lvert t - x\rvert$ this is the [trapezoidal rule]{.alert}.  <a class="button" style="margin-left:2em;" href="../classlib/classlib/notebooks/Bayesian_quadrature.ipynb" download>
-⬇ Bayesian Quadrature 📓
-</a>
-</div>
+Integrating gives the posterior mean of the integral
+$$
+\Ex\biggl[\int_0^1 f(x)\,\dif x \mid \vf = \vy\biggr]
+= \vy^\top \mK^{-1} \int_0^1 \vk(x)\,\dif x
+$$
+
+With $K(t,x)=2-|t-x|$ and an equally spaced grid including $0$ and $1$, we obtain the [trapezoidal rule]{.alert}
+
+<a class="button" href="../classlib/classlib/notebooks/Bayesian_quadrature.ipynb" download>⬇ Bayesian quadrature notebook</a>
+:::
 
 ---
 
@@ -220,4 +242,4 @@ For $K(t,x) = 2 - \lvert t - x\rvert$ this is the [trapezoidal rule]{.alert}.  <
 - [Uncertainty]{.alert} — a Bayesian credible interval for the integral
   - The interval depends on the choice of kernel $K$
 - [Interpretation]{.alert} — the kernel can lead to a familiar quadrature rule
-  - For $K(t,x) = 2 - |t-x|$, the posterior mean gives the trapezoidal rule
+  - For $K(t,x) = 2 - |t-x|$ on an equally spaced grid including $0$ and $1$, we recover the trapezoidal rule

@@ -1,3 +1,6 @@
+copyright_year: "2026"
+course_homepage: ""
+
 format:
   revealjs:
     navigation-mode: grid
@@ -32,7 +35,7 @@ format:
     footer: |
       <div class="fh-footer">
         <span class="fh-footer-main">
-          © 2026 Fred J. Hickernell · Illinois Tech · assisted by ChatGPT and Codex
+          © {{< meta copyright_year >}} Fred J. Hickernell · Illinois Tech · assisted by ChatGPT and Codex
           <span class="fh-footer-sep">·</span>
           <span class="fh-footer-deck">
             {{< meta deck_short_title >}}
@@ -40,11 +43,9 @@ format:
           <span class="fh-footer-sep">·</span>
           <a
             id="fh-course-website"
-            href="#"
+            href="{{< meta course_homepage >}}"
             target="_blank"
             rel="noopener"
-            onmouseenter="(function(a){var el=document.getElementById('course-website-meta'); if(!el) return; var url=(JSON.parse(el.textContent||'{}').course_website||'').trim(); if(url) a.setAttribute('href',url);})(this)"
-            onfocus="(function(a){var el=document.getElementById('course-website-meta'); if(!el) return; var url=(JSON.parse(el.textContent||'{}').course_website||'').trim(); if(url) a.setAttribute('href',url);})(this)"
           >{{< meta course_title >}} Website</a>
           <span class="fh-footer-sep">·</span>
           <span class="fh-footer-ex">

@@ -1,7 +1,7 @@
-## A mixed (partially discrete, partially continuous) random variable
+## Mixed random variables {#mixed-distribution}
 
 - Discrete random variables have a PMF
-- Continuous random variables have a PDF
+- Absolutely continuous random variables have a PDF
 - Some random variables are [mixed]{.alert}
 
 [Zero-inflated exponential distribution]{.alert} — $X$ is the waiting time for a taxi
@@ -32,7 +32,7 @@ Let the CDF $F$
 
 - Be a nondecreasing, right-continuous function on $\mathbb{R}$
 - Have (possible) discontinuities at $-\infty <  x_1 < \ldots < x_N < \infty$
-- Be differentiable between its jump points, with $\varrho(x)=F'(x)$ there
+- Be absolutely continuous between jumps, with density $\varrho(x)=F'(x)$ almost everywhere
 
 and let  $f$ be a suitable function
 
