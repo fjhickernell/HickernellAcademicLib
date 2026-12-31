@@ -100,7 +100,7 @@ $0.98/\sqrt{1500}$, about [2.5 percentage points]{.alert}
 
 ---
 
-- [Population]{.alert} — US adults
+- [Population]{.alert} — about 252 million US adults in 2017 ([US Census Bureau](https://www2.census.gov/programs-surveys/popest/tables/2010-2018/national/asrh/PEPAGESEX.pdf#page=6))
 - [Model]{.alert} — independent Bernoulli responses $Y_i$ with approval probability $\mu$
   - This model gives each response equal weight. Gallup weights its survey data
 - [Estimation]{.alert} — the sample mean $\barY$ estimates the population mean $\mu$

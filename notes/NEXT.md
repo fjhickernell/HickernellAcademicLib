@@ -2,6 +2,13 @@
 
 ## Current focus
 
+MATH 563 Spring 2027 uses the revised approval-rating and Gapminder
+examples. The approval slide and notebook use the 2017 US adult population.
+The notebook reports coverage among the displayed intervals. The Gapminder
+tables show 20 countries on each side of the fitted line. Run both notebooks
+in `qmcpy` when changing these examples and check the introductory deck in
+the MATH 563 consumer.
+
 The academic website now links to the November 16 StrategicSamplingColloquium talk on Talks and Featured Resources. Its title-slide QR points to this academic homepage. Later talk deployments update the linked destination without copying slides into the library.
 
 The reusable collaborator workflow is documented in `docs/collaborators.md`
