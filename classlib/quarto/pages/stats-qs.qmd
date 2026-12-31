@@ -1,120 +1,156 @@
 ---
-title: "Big Statistics Questions We Ask"
+title: "Big Statistics Questions"
 format:
   html:
-    from: markdown+raw_html
+    toc-depth: 2
     include-in-header:
       - statqs/_stats-questions-head.html
 ---
 
-### Filter by course {#filter}
+In a simulated poll, 534 of 1,500 adults approve. In a hypothetical clinical trial, 8 of 10 patients respond. What can we learn from each sample, and how uncertain are we?
+
+## Filter by course {#filter}
 
 ```{=html}
 <div class="stats-filter">
-  <div class="stats-filter-left">
-    <label><input type="checkbox" checked data-filter="476"> MATH 476 Statistics</label>
-    <label><input type="checkbox" checked data-filter="563"> MATH 563 Mathematical Statistics</label>
-    <label><input type="checkbox" checked data-filter="565"> MATH 565 Monte Carlo Methods</label>
-  </div>
-  <div id="filter-note" class="stats-filter-right"></div>
+  <label><input type="checkbox" checked data-filter="476"> MATH 476 Statistics</label>
+  <label><input type="checkbox" checked data-filter="563"> MATH 563 Mathematical Statistics</label>
+  <label><input type="checkbox" checked data-filter="565"> MATH 565 Monte Carlo Methods</label>
+  <label><input type="checkbox" checked data-filter="574"> MATH 574 Bayesian Computational Statistics</label>
 </div>
+<div id="filter-note" role="status"></div>
 ```
 
-### Modeling {#modeling}
+## Modeling {#modeling}
 
-```{=html}
-<div class="stats-headrow">
-  <div class="stats-col-course"><strong>Course(s)</strong></div>
-  <div class="stats-col-q"><strong>Big question</strong></div>
-</div>
+::: {.stats-q data-course="476 563 565 574"}
+**Who or what is the population?**
 
-<div class="stats-q" data-course="476 563 565">
-  <div class="stats-col-course">476, 563, 565</div>
-  <div class="stats-col-q">
-    <div class="stats-q-title">What is the population?</div>
-    All US adults? All future units from a production line? All students with bachelor's degree? All continuous functions on a given domain?
-  </div>
-</div>
+In the poll, do we mean all US adults or only those who answered? In the trial, which patients are comparable to the ten we observed?
+:::
 
-<div class="stats-q" data-course="476 563 565">
-  <div class="stats-col-course">476, 563, 565</div>
-  <div class="stats-col-q">
-    <div class="stats-q-title">What features are we interested in?</div>
-    Mean? Variance? Quantiles? Regression function? Entire distribution?
-  </div>
-</div>
+::: {.stats-q data-course="476 563 565 574"}
+**What feature of the population matters?**
 
-<div class="stats-q" data-course="476 563">
-  <div class="stats-col-course">476, 563</div>
-  <div class="stats-col-q">
-    <div class="stats-q-title">What does the model fail to capture?</div>
-    Explanatory variables? Interactions? Nonlinearities?
-  </div>
-</div>
+Do we want a mean, a quantile, or the entire distribution? For life expectancy, how does the mean vary with GDP per capita?
+:::
 
-<div class="stats-q" data-course="476 563">
-  <div class="stats-col-course">476, 563</div>
-  <div class="stats-col-q">
-    <div class="stats-q-title">Are the distributional assumptions correct?</div>
-    Normality? Skewness? Heavy tails? Independence?
-  </div>
-</div>
-```
+::: {.stats-q data-course="476 563 574"}
+**What assumptions connect the model to the data?**
 
-### Sampling {#sampling}
+In the trial, can we treat patients’ responses as independent given a common response probability? What if patients at the same clinic tend to respond alike?
+:::
 
-```{=html}
-<div class="stats-headrow">
-  <div class="stats-col-course"><strong>Course(s)</strong></div>
-  <div class="stats-col-q"><strong>Big question</strong></div>
-</div>
+::: {.stats-q data-course="476 563 574"}
+**What might the model miss?**
 
-<div class="stats-q" data-course="476 563 565">
-  <div class="stats-col-course">476, 563, 565</div>
-  <div class="stats-col-q">
-    <div class="stats-q-title">How do we sample from the population?</div>
-    Independent and identically distributed (IID)? Low discrepancy (LD)? Stratified sampling? Designed experiment?
-  </div>
-</div>
+If the relationship between life expectancy and GDP is curved, would taking the logarithm of GDP help? Does the spread in life expectancy also change with GDP?
+:::
 
-<div class="stats-q" data-course="476 563">
-  <div class="stats-col-course">476, 563</div>
-  <div class="stats-col-q">
-    <div class="stats-q-title">What can go wrong between intended and actual sampling?</div>
-    Nonresponse and missingness? Measurement error? Coverage error?
-  </div>
-</div>
-```
+## Sampling {#sampling}
 
-### Point Estimation {#point-estimation}
+::: {.stats-q data-course="476 563 574"}
+**How should we collect the data?**
 
-```{=html}
-<div class="stats-headrow">
-  <div class="stats-col-course"><strong>Course(s)</strong></div>
-  <div class="stats-col-q"><strong>Big question</strong></div>
-</div>
+Would a simple random sample or a stratified sample better represent the adults we want to survey? What would random assignment add to a study comparing two treatments?
+:::
 
-<div class="stats-q" data-course="476 563">
-  <div class="stats-col-course">476, 563</div>
-  <div class="stats-col-q">
-    <div class="stats-q-title">What is the estimand?</div>
-    <ul>
-      <li>Parameter vs functional of a distribution</li>
-      <li>What does it mean in context?</li>
-      <li>What is random, what is fixed?</li>
-    </ul>
-  </div>
-</div>
+::: {.stats-q data-course="476 563 574"}
+**Who might be missing from the sample?**
 
-<div class="stats-q" data-course="563">
-  <div class="stats-col-course">563</div>
-  <div class="stats-col-q">
-    <div class="stats-q-title">What makes an estimator “optimal”?</div>
-    <ul>
-      <li>Loss functions and risk</li>
-      <li>Invariance/equivariance (as appropriate)</li>
-      <li>Benchmarks and lower bounds (when assumptions hold)</li>
-    </ul>
-  </div>
-</div>
-```
+If adults who disapprove are less likely to answer, how would that affect the estimate? Would interviewing more people the same way solve the problem?
+:::
+
+::: {.stats-q data-course="565"}
+**How should we choose points for numerical integration?**
+
+How does a low discrepancy sequence cover the domain compared with independent uniform points? What changes when we randomize the sequence?
+:::
+
+## Point estimation {#point-estimation}
+
+::: {.stats-q data-course="476 563 574"}
+**What are we trying to estimate?**
+
+The estimand is the quantity we want to learn about. In the poll, it is the population approval probability $\mu$. The sample proportion $\bar{Y} = 534/1500 = 35.6\%$ estimates $\mu$. Which quantity would change if we drew another sample?
+:::
+
+::: {.stats-q data-course="563 574"}
+**What makes one estimator better than another?**
+
+How would we compare two estimators if large errors were especially costly? Would our choice change if overestimating the response rate were more costly than underestimating it?
+:::
+
+::: {.stats-q data-course="574"}
+**How much does the prior matter?**
+
+After eight responses in ten patients, how does the posterior probability that the response rate exceeds 60% change when we use a $\mathrm{Beta}(3,2)$ prior instead of a uniform prior?
+:::
+
+## Uncertainty {#uncertainty}
+
+::: {.stats-q data-course="476 563"}
+**How much would the estimate vary across samples?**
+
+If we polled another 1,500 adults, how different might the approval estimate be? How much would the margin of error shrink if we quadrupled the sample size?
+:::
+
+::: {.stats-q data-course="476 563 574"}
+**What does 95% mean for an interval?**
+
+If we repeated the poll and built a confidence interval each time, how often would the intervals contain the true approval probability? In the simulation, 242 of the first 250 intervals did. How does that 96.8% compare with the nominal 95%?
+:::
+
+::: {.stats-q data-course="563 574"}
+**What can we say about the interval we have in hand?**
+
+For the clinical trial, what does a 95% Bayesian credible interval tell us about the response probability given the data, model, and prior? What does a 95% confidence interval tell us about the procedure that produced it?
+:::
+
+::: {.stats-q data-course="563 565 574"}
+**How accurately have we estimated an integral?**
+
+What can we infer from a bound on the curvature of the integrand? What would a probability model for the function tell us about the chance of meeting an error tolerance?
+:::
+
+## Testing and decisions {#testing}
+
+::: {.stats-q data-course="476 563 574"}
+**How surprising are the data under a hypothesis?**
+
+If the response probability were 60%, how often would at least eight of ten patients respond? How does that question differ from asking how likely it is that the response probability exceeds 60% given eight responses?
+:::
+
+::: {.stats-q data-course="476 563 574"}
+**When should we fund a larger trial?**
+
+What would it cost to fund an unpromising treatment or to pass up a promising one? How would checking the results twice affect the chance of a false positive?
+:::
+
+## Prediction and model checks {#prediction}
+
+::: {.stats-q data-course="476 563"}
+**What are we predicting?**
+
+At a given GDP per capita, how does estimating mean life expectancy across countries differ from predicting life expectancy for one country? Which interval should be wider, and why?
+:::
+
+::: {.stats-q data-course="574"}
+**How do we predict the next patient’s response?**
+
+With a uniform prior, the posterior mean response probability is 75%. Why does averaging over the posterior give a higher chance that neither of the next two patients responds than treating 75% as a fixed rate?
+:::
+
+::: {.stats-q data-course="476 563 574"}
+**How can we check the model?**
+
+In the GDP data, do residuals show a pattern as GDP changes? If we simulate new trial outcomes from the fitted model, do we see as much variation across clinics as in the data?
+:::
+
+## Computation {#computation}
+
+::: {.stats-q data-course="565 574"}
+**How much uncertainty comes from the simulation itself?**
+
+Suppose we estimate a probability by counting how often a simulated value exceeds a threshold. How precisely does that fraction estimate the probability? How does dependence among draws affect the answer?
+:::

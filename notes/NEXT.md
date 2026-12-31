@@ -2,6 +2,14 @@
 
 ## Current focus
 
+The Spring 2027 MATH 563 and MATH 574 sites share Big Statistics Questions,
+with filters for 476, 563, 565, and 574. Check the poll and clinical trial
+examples and the visible section links when changing the filters. Both
+courses use `tools/render_slide_preview_pages.py` and
+`classlib/quarto/slides/preview-page-links.html` for the standalone questions
+and course policies pages. Verify those links from both the independent deck
+and the assembled course site.
+
 MATH 563 Spring 2027 uses the revised approval-rating and Gapminder
 examples. The approval slide and notebook use the 2017 US adult population.
 The notebook reports coverage among the displayed intervals. The Gapminder

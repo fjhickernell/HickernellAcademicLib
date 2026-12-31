@@ -1,41 +1,34 @@
-console.log("stats-questions.js loaded");
-
 document.addEventListener("DOMContentLoaded", () => {
-  const checkboxes = document.querySelectorAll('input[type="checkbox"][data-filter]');
-  const rows = document.querySelectorAll('.stats-q[data-course]');
-  const headrows = document.querySelectorAll('.stats-headrow');
-  const note = document.querySelector('#filter-note');
+  const checkboxes = [...document.querySelectorAll('input[type="checkbox"][data-filter]')];
+  const questions = [...document.querySelectorAll(".stats-q[data-course]")];
+  const sections = [...document.querySelectorAll("section.level2")]
+    .filter(section => section.querySelector(".stats-q"));
+  const note = document.querySelector("#filter-note");
 
-  function selectedCourses() {
-    return Array.from(checkboxes)
-      .filter(cb => cb.checked)
-      .map(cb => cb.getAttribute('data-filter'));
+  for (const question of questions) {
+    const courses = document.createElement("span");
+    courses.className = "stats-col-course";
+    courses.textContent = question.dataset.course.split(" ").join(", ");
+    question.prepend(courses);
   }
 
   function applyFilter() {
-    const selected = selectedCourses();
-
-    if (note) {
-      note.textContent = selected.length
-        ? `Showing: ${selected.join(", ")}`
-        : "No courses selected";
+    const selected = checkboxes.filter(box => box.checked).map(box => box.dataset.filter);
+    for (const question of questions) {
+      question.hidden = !question.dataset.course.split(" ").some(course => selected.includes(course));
     }
 
-    headrows.forEach(hr => {
-      hr.style.display = selected.length ? "" : "none";
-    });
+    for (const section of sections) {
+      section.hidden = !section.querySelector(".stats-q:not([hidden])");
+      const link = document.getElementById(`toc-${section.id}`);
+      if (link) link.closest("li").hidden = section.hidden;
+    }
 
-    rows.forEach(row => {
-      const courses = (row.getAttribute('data-course') || "")
-        .trim()
-        .split(/\s+/)
-        .filter(Boolean);
-
-      const show = selected.length > 0 && courses.some(c => selected.includes(c));
-      row.style.display = show ? "" : "none";
-    });
+    note.textContent = selected.length
+      ? `Showing questions for MATH ${selected.join(", ")}`
+      : "Select a course to see its questions.";
   }
 
-  checkboxes.forEach(cb => cb.addEventListener("change", applyFilter));
+  for (const box of checkboxes) box.addEventListener("change", applyFilter);
   applyFilter();
 });

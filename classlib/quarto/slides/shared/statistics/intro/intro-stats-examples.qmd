@@ -1,7 +1,7 @@
-# Statistics{data-state="goldborder"}
+# Statistics Is … {#statistics data-state="goldborder"}
 
 <div class="h3">Principled</div>
-- Clear assumptions 
+- Clear assumptions
 - Probability as a basis
 - Efficient and accurate computation
 
@@ -9,13 +9,64 @@
 - Want to know parameters that describe a large number of individuals or the relationships among them
 - Should provide a level of uncertainty
 
-<div class="h3">From Data</div> 
+<div class="h3">From Data</div>
 - Carefully sampled
 - Observations, surveys, experiments, or computer simulations
 
-::: {.vspace}
-See [Big Statistics Questions]({{< meta course_website >}}classlib/classlib/quarto/pages/stats-qs.html)
-::: 
+# Statistics Questions {#statistics-questions .circle-bullets}
+
+::: {.key-point}
+What can we learn about a population from a sample?
+:::
+
+[Population]{.alert} — What is the large group that we are trying to understand?
+
+- Whose approval are we trying to measure in an opinion survey?
+
+[Model]{.alert} — What assumptions connect the data to the population?
+
+- Can we treat the responses as independent, each with the same probability of approval?
+
+[Estimation]{.alert} — How do we use the sample to estimate a population characteristic?
+
+- If 534 of 1,500 adults approve, what is our estimate of the approval rate?
+
+[Uncertainty]{.alert} — How precise is our estimate?
+
+- How far might the true approval rating be from our estimate?
+
+::: {.columns .vspace}
+::: {.column width="47%"}
+<div class="h3">Why mathematics?</div>
+
+To reason from our assumptions and derive a margin of error for the estimate
+:::
+
+::: {.column width="6%"}
+:::
+
+::: {.column width="47%"}
+<div class="h3">Why computation?</div>
+
+To analyze the responses and see how estimates vary across thousands of simulated polls
+:::
+:::
+
+::: {.vspace-sm}
+Ask these [Big Statistics Questions]({{< meta course_website >}}classlib/classlib/quarto/pages/stats-qs.html) about each example
+:::
+
+::: {.notes}
+In the simulated poll, 534 of 1,500 adults approved. Our estimate of 35.6% is 0.4 percentage points below the true approval rating of 36% that we chose for the simulation. In an actual poll, we would have to estimate how far off we might be.
+
+Under the independent Bernoulli model, the sample proportion varies around the true approval rating. Its spread across repeated samples helps us quantify the likely size of the estimation error. Would a larger sample help if the survey missed a group of adults?
+
+Why does quadrupling the sample size roughly halve the margin of error? The standard deviation of the sample proportion is proportional to one over the square root of the sample size.
+
+In the notebook, we simulate 5,000 polls with the same approval probability. We can see how far the estimates fall from 36% and count how often the confidence intervals contain that value.
+
+Ask the same four questions about life expectancy at a given GDP and about the integral of a function.
+:::
 
 # Examples
 

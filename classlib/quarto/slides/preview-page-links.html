@@ -1,0 +1,13 @@
+<script>
+  // Course sites serve decks under slides/. Standalone previews serve the
+  // companion pages beside the deck instead.
+  if (location.pathname.split("/").at(-2) !== "slides") {
+    for (const link of document.querySelectorAll("a[href]")) {
+      const target = new URL(link.href);
+      const name = target.pathname.split("/").pop();
+      if (name === "stats-qs.html" || name === "policies.html") {
+        link.href = name + target.hash;
+      }
+    }
+  }
+</script>
