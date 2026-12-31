@@ -17,6 +17,12 @@ tables show 20 countries on each side of the fitted line. Run both notebooks
 in `qmcpy` when changing these examples and check the introductory deck in
 the MATH 563 consumer.
 
+The six shared statistics notebooks use the MATH 565 timing convention.
+Start the timer in the first code cell and keep `notebook-runtime` last.
+Run the full notebook in `qmcpy` to validate the displayed time. For the
+approval example, a fresh run with the original seed gives 534 approvals
+and 242 of the first 250 intervals covering the true probability.
+
 The academic website now links to the November 16 StrategicSamplingColloquium talk on Talks and Featured Resources. Its title-slide QR points to this academic homepage. Later talk deployments update the linked destination without copying slides into the library.
 
 The reusable collaborator workflow is documented in `docs/collaborators.md`
