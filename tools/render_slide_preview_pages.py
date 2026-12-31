@@ -31,7 +31,13 @@ if output.is_dir():
         shutil.copyfile(pages / "stats-qs.qmd", preview / "stats-qs.qmd")
         header = Path("statqs/_stats-questions-head.html")
         (preview / header.parent).mkdir()
-        # Quarto has already copied these assets into the slide output.
+        # A deck may have no other references to these files. Copy the pinned
+        # versions even when an older slide output already exists.
+        for asset in ("css/stats-questions.css", "js/stats-questions.js"):
+            relative = Path("classlib/classlib/quarto") / asset
+            destination = output / relative
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(course / relative, destination)
         (preview / header).write_text(
             (pages / header).read_text().replace('="/classlib/', '="classlib/')
         )
