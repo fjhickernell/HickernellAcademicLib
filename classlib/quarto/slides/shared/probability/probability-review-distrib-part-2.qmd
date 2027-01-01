@@ -43,3 +43,26 @@ The Lebesgue–Stieltjes integral of $f$ with respect to $F$ can be written as
   \end{align*}
 
 [Integrate $f$ where $F$ is smooth, and add a weighted sum of $f$ at the jump points of $F$]{.alert}
+
+## How long is the wait for a taxi? {#taxi-wait}
+
+Let $X$ be the waiting time in minutes
+
+- A taxi is already waiting with probability $p = 0.2$
+- Otherwise, the wait is exponential with mean $10$ minutes
+
+::: {.exitem .lettered}
+<span class="exbullet">$\exstar$</span>
+<span>
+For the mixed distribution of $X$, find
+<span class="exsub">The probability of waiting at most $10$ minutes</span>
+<span class="exsub">The mean waiting time $\Ex(X)$</span>
+</span>
+:::
+
+::: {.fragment .vspace}
+\begin{align*}
+\Prob(X \le 10) &= \underbrace{0.2}_{\text{no wait}} + \underbrace{0.8(1-\exp(-1))}_{\text{positive wait}} \approx 0.706 \\
+\Ex(X) &= 0.2 \times 0 + 0.8 \times 10 = 8 \text{ minutes}
+\end{align*}
+:::

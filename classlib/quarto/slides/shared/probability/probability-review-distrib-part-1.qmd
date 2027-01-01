@@ -4,13 +4,16 @@
 ::: {.column width="49%"}
 - [Key probability concepts](#prob-concepts)
 - [Important distributions](#prob-distrib)
+- [Three free throws](#three-free-throws)
+- [Exponential families of distributions](#exp-families)
 - [Mixed random variables](#mixed-distribution)
-- [Conditional probability](#conditional-prob)
-- [Bayesian inference](#bayesian-inference)
-- [Conditional expectation](#conditional-exp)
+- [How long is the wait for a taxi?](#taxi-wait)
 :::
 
 ::: {.column width="49%"}
+- [Conditional probability](#conditional-prob)
+- [Bayesian inference](#bayesian-inference)
+- [Conditional expectation](#conditional-exp)
 - [Types of convergence](#type-conv)
 - [Central Limit Theorem](#clt)
 - [Markov’s and Chebyshev’s inequalities](#markov-chebyshev)
@@ -78,18 +81,23 @@
 - [Correlation]{.alert} $\displaystyle \corr(X,Y) := \frac{\cov(X,Y)}{\std(X) \std(Y)}$ for positive standard deviations
 
 - Independence $\implies$ zero correlation, but zero correlation $\notimplies$ independence
-<div class="fragment" data-fragment-index="1" style="width:100%; margin:0;" markdown="1">
-  - E.g., $\Prob[(X,Y) = (x,y)] = 1/4$ for $(x,y) \in \{(\pm 1, 0), (0, \pm 1)\}$
-  \begin{gather*}
-  \text{PMF }\varrho_X(x) = \varrho_Y(x) = \begin{cases}
-  \frac 14 & x =  \pm 1 \\
-  \frac 12 & x = 0 
-  \end{cases} 
-  \qquad \Ex(X) = \Ex(Y) = 0 \\
-  \cov(X,Y) = \Ex(XY) = 0 \quad \text{so }\class{alert}{\text{uncorrelated}} \\
-  \text{BUT } \varrho_{XY}(x,y) \ne \varrho_X(x)\varrho_Y(y) \quad \text{so }\class{alert}{\text{dependent}}
-  \end{gather*}
-</div>
+
+::: {.exitem}
+<span class="exbullet">$\exstar$</span>
+<span>
+Suppose $(X,Y)$ takes each of the four values $(\pm 1,0)$ and $(0,\pm 1)$ with probability $1/4$
+<span class="exsub">Are $X$ and $Y$ uncorrelated? Are they independent?</span>
+</span>
+:::
+
+::: {.fragment}
+\begin{gather*}
+\Ex(X) = \Ex(Y) = 0,\qquad XY = 0 \quad\implies\quad
+\cov(X,Y) = 0 \quad \class{alert}{\text{uncorrelated}} \\
+\varrho_{X,Y}(0,0) = 0 \ne \varrho_X(0)\varrho_Y(0) = \tfrac12 \times \tfrac12
+\quad \class{alert}{\text{dependent}}
+\end{gather*}
+:::
 
 ## Important distributions{#prob-distrib}
 
@@ -128,3 +136,27 @@ $$
 \cov(\vX) = \mSigma
 \class{alert}{\text{ symmetric, positive definite covariance matrix}}
 \end{gather*}
+
+## Three free throws {#three-free-throws}
+
+A player makes each free throw independently with probability $0.6$
+
+Let $X \sim \Bin(3,0.6)$ count the number of successes in three attempts
+
+::: {.exitem .lettered}
+<span class="exbullet">$\exstar$</span>
+<span>
+Use the binomial PMF $\varrho$ to find
+<span class="exsub">The probability $F(1)$ of making at most one free throw</span>
+<span class="exsub">The median number of successes $Q(1/2)$</span>
+</span>
+:::
+
+::: {.fragment .vspace}
+$$
+F(1) = \varrho(0) + \varrho(1) = 0.4^3 + 3(0.6)(0.4)^2 = 0.352
+$$
+$$
+F(1) < 1/2 \le F(2) = 0.784 \quad\implies\quad Q(1/2) = 2
+$$
+:::

@@ -22,7 +22,15 @@ tables show 20 countries on each side of the fitted line. Run both notebooks
 in `qmcpy` when changing these examples and check the introductory deck in
 the MATH 563 consumer.
 
-The six shared statistics notebooks use the MATH 565 timing convention.
+The MATH 563 Probability Review now includes exercises on dependence, free
+throws and taxi waits. Check the answer reveals and section links in the
+introductory deck. The shared `classlib/notebooks/probability_distributions.ipynb`
+plots the PMF or PDF, CDF and quantile function for ten distributions. Run it
+in `qmcpy` with NumPy, SciPy, Matplotlib and `classlib`. Check that the
+binomial quantile changes from 1 to 2 between 0.352 and 0.353 and that the
+taxi quantile stays at zero through 0.2.
+
+The seven shared statistics notebooks use the MATH 565 timing convention.
 Start the timer in the first code cell and keep `notebook-runtime` last.
 Run the full notebook in `qmcpy` to validate the displayed time. For the
 approval example, a fresh run with the original seed gives 534 approvals
