@@ -10,6 +10,11 @@ courses use `tools/render_slide_preview_pages.py` and
 and course policies pages. Verify those links from both the independent deck
 and the assembled course site.
 
+The two Spring 2027 introductions use `classlib/quarto/slides/shared/general/slide-navigation.qmd`
+for the illustrated RevealJS controls. MATH 563 includes it through the
+statistics introduction. MATH 574 places it beside the course links. Check
+both layouts and the Course Map links when changing these instructions.
+
 MATH 563 Spring 2027 uses the revised approval-rating and Gapminder
 examples. The approval slide and notebook use the 2017 US adult population.
 The notebook reports coverage among the displayed intervals. The Gapminder

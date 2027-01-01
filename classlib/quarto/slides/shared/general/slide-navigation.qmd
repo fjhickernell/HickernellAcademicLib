@@ -1,0 +1,6 @@
+- Use the [Course Map](#course-map) to open a deck or jump to a section
+- <span class="controls nav-control-sample" aria-label="Left arrow"><span class="controls-arrow" aria-hidden="true"></span></span> and <span class="controls nav-control-sample nav-control-sample-right" aria-label="Right arrow"><span class="controls-arrow" aria-hidden="true"></span></span> go to the start of the previous or next section
+- <span class="controls nav-control-sample nav-control-sample-up" aria-label="Up arrow"><span class="controls-arrow" aria-hidden="true"></span></span> and <span class="controls nav-control-sample nav-control-sample-down" aria-label="Down arrow"><span class="controls-arrow" aria-hidden="true"></span></span> move within a section
+- <span class="deck-nav-sample" aria-label="Previous deck">«</span> and <span class="deck-nav-sample" aria-label="Next deck">»</span> at the bottom change decks
+- <span class="slide-menu-button nav-menu-sample" aria-label="Slide menu"><span class="fas fa-bars" aria-hidden="true"></span></span> opens the slide menu · <kbd>Esc</kbd> shows the overview
+- The footer links to the course homepage. A gold star $\exstar$ marks an [exercise]{.alert}

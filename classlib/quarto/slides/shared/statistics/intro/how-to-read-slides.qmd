@@ -1,20 +1,6 @@
 # How to read these slides
 
-Use the [Course Map](#course-map) to jump to a section. Press Esc to see the slide overview
-
-&nbsp;
-
-- Left and right arrows move between sections
-- Up and down arrows move within a section
-- The double arrows at the bottom move between decks
-
-&nbsp;
-
-The course website link in the footer opens the course homepage
-
-&nbsp;
-
-The gold star $\exstar$ marks an [exercise]{.alert}
+{{< include ../classlib/classlib/quarto/slides/shared/general/slide-navigation.qmd >}}
 
 ---
 
