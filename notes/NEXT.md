@@ -26,9 +26,11 @@ The MATH 563 Probability Review now includes exercises on dependence, free
 throws and taxi waits. Check the answer reveals and section links in the
 introductory deck. The shared `classlib/notebooks/probability_distributions.ipynb`
 plots the PMF or PDF, CDF and quantile function for ten distributions. Run it
-in `qmcpy` with NumPy, SciPy, Matplotlib and `classlib`. Check that the
-binomial quantile changes from 1 to 2 between 0.352 and 0.353 and that the
-taxi quantile stays at zero through 0.2.
+in `qmcpy` with NumPy, SciPy, Matplotlib and `classlib`. The saved examples
+use five free throws and a three-minute taxi cutoff. For the slide exercises,
+use three attempts with success probability 0.6 and a ten-minute taxi cutoff.
+Check that the binomial quantile changes from 1 to 2 between 0.352 and 0.353
+for three attempts and that the taxi quantile stays at zero through 0.2.
 
 The seven shared statistics notebooks use the MATH 565 timing convention.
 Start the timer in the first code cell and keep `notebook-runtime` last.

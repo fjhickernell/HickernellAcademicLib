@@ -259,16 +259,7 @@ defines a $\class{alert}{(1-\alpha)\text{ confidence ellipsoid for }\vbeta}$ cen
 
 ### Individual confidence intervals for the $\beta_j$ assuming $\vveps \sim \Norm(\vzero,\sigma^2 \mI)$
 
-::: {.exitem}
-<span class="exbullet">$\exstar$</span><span>Show that the variance of $\hbeta_j$ is $\sigma^2\bigl[(\mX^\top\mX)^{-1}\bigr]_{jj}$, where $\bigl[(\mX^\top\mX)^{-1}\bigr]_{jj}$ denotes the $j$th diagonal entry of $(\mX^\top\mX)^{-1}$ </span>
-:::
-
-Since $\hvbeta \sim
-\Norm\!\left(
-\vbeta,\;
-\sigma^2(\mX^\top\mX)^{-1}
-\right)
-$, it follows that for each $j=1,\dots,d$,
+The joint normal distribution of $\hvbeta$ gives the marginal distribution of each coefficient estimate $\hbeta_j$
 
 $$
 \hbeta_j \sim \Norm\!\left(
@@ -277,7 +268,9 @@ $$
 \right)
 $$
 
-where $\bigl[(\mX^\top\mX)^{-1}\bigr]_{jj}$ denotes the $j$th diagonal entry of $(\mX^\top\mX)^{-1}$. Replacing $\sigma^2$ by $S^2$ gives
+Here $\bigl[(\mX^\top\mX)^{-1}\bigr]_{jj}$ is the $j$th diagonal entry of $(\mX^\top\mX)^{-1}$
+
+Replacing $\sigma^2$ by $S^2$ gives
 
 \begin{gather*}
 \frac{
@@ -294,6 +287,11 @@ t_{n-d,\alpha/2}
 S\sqrt{\bigl[(\mX^\top\mX)^{-1}\bigr]_{jj}} \;
 \text{ is an }\class{alert}{(1-\alpha)\text{ confidence interval for }\beta_j} \text{ for each } j=1,\dots,d
 \end{gather*}
+
+::: {.exitem}
+<span class="exbullet">$\exstar$</span>
+<span>Why does the standardized estimator have a $t$ distribution with $n-d$ degrees of freedom?</span>
+:::
 
 ---
 

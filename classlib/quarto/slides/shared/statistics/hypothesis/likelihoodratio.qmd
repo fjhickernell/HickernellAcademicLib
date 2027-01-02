@@ -312,7 +312,7 @@ Therefore
 \right)^{-n/2}
 \end{align*}
 
-where $\displaystyle T_n = \frac{\barX_n-\mu_0}{S/\sqrt n}$ is the familiar $t$-statistic
+where $\displaystyle T_n = \frac{\barX_n-\mu_0}{S_n/\sqrt n}$ is the familiar $t$-statistic
 
 - The likelihood ratio depends only on the $t$-statistic for testing $H_0: \mu = \mu_0$ vs $H_A: \mu \ne \mu_0$
 
@@ -322,7 +322,8 @@ where $\displaystyle T_n = \frac{\barX_n-\mu_0}{S/\sqrt n}$ is the familiar $t$-
 ::: {.exitem}
 <span class="exbullet">$\exstar$</span>
 <span>
-Show that the LRT for testing $H_0: \mu = \mu_0$ vs $H_A: \mu  = \mu_1$ with $\mu_1 > \mu_0$ and $\sigma$ unknown is the familar one-sided $t$-test as 
+Show that the LRT of $H_0\colon \mu \le \mu_0$ against $H_A\colon \mu > \mu_0$ gives the one-sided $t$-test
+<span class="exsub">Where does the likelihood attain its maximum under $H_0$?</span>
 </span>
 :::
 

@@ -148,6 +148,7 @@ Let $X \sim \Bin(3,0.6)$ count the number of successes in three attempts
 <span>
 Use the binomial PMF $\varrho$ to find
 <span class="exsub">The probability $F(1)$ of making at most one free throw</span>
+<span class="exsub">The probability of making at least one free throw</span>
 <span class="exsub">The median number of successes $Q(1/2)$</span>
 </span>
 :::
@@ -155,6 +156,9 @@ Use the binomial PMF $\varrho$ to find
 ::: {.fragment .vspace}
 $$
 F(1) = \varrho(0) + \varrho(1) = 0.4^3 + 3(0.6)(0.4)^2 = 0.352
+$$
+$$
+\Prob(X \ge 1) = 1 - \Prob(X=0) = 1 - F(0) = 1 - 0.4^3 = 0.936
 $$
 $$
 F(1) < 1/2 \le F(2) = 0.784 \quad\implies\quad Q(1/2) = 2
